@@ -345,7 +345,7 @@ menu.addEventListener("click", () => {
 
 
 
-const images = document.querySelectorAll(".modalImage, .container");
+const images = document.querySelectorAll(".modalImage, .container, .containerCaseStudy ");
 
 images.forEach(card=>{
 
@@ -361,5 +361,44 @@ images.forEach(card=>{
         img.style.transformOrigin = `${x}% ${y}%`;
 
     });
+
+});
+
+
+//designSystem
+
+const cards = document.querySelectorAll(".spreadCard");
+
+const title = document.getElementById("componentTitle");
+
+const desc = document.getElementById("componentDesc");
+
+cards.forEach(card => {
+
+    card.addEventListener("mouseenter", () => {
+
+        title.textContent = card.dataset.title;
+
+        desc.textContent = card.dataset.desc;
+
+    });
+
+});
+
+
+const colors = [
+    "#BCCCD9",
+    "#DFDFDF",
+    "#E4F2FF",
+    "#BCCCD9",
+    "#FEF0FF",
+    "#E1F9E1"
+];
+
+document.querySelectorAll(".containerCaseStudy").forEach(card => {
+
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    card.style.backgroundColor = color;
 
 });
