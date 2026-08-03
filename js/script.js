@@ -76,6 +76,9 @@ document.querySelectorAll("button,a,.chips").forEach(item => {
 
 });
 
+
+/*
+
 const reveals = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver((entries) => {
@@ -101,6 +104,9 @@ reveals.forEach(section => {
     observer.observe(section);
 
 });
+
+*/
+
 
 document.addEventListener('DOMContentLoaded', () => {
 
