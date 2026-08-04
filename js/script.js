@@ -344,9 +344,10 @@ document.addEventListener("keydown", (e) => {
 
 modalBody.addEventListener("scroll", () => {
 
-    if(modalBody.scrollTop > 20){
+    if(modalBody.scrollTop >20){
 
         modalContent.classList.add("reading");
+        
 
     }else{
 
