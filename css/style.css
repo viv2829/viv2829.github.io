@@ -634,7 +634,7 @@ section {
     background-color: var(--bg2);
     border-radius: 20px;
     border: 1px solid var(--stroke);
-    width: stretch;
+    width: 100%;
     overflow: hidden;
 }
 
