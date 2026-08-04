@@ -948,6 +948,25 @@ section {
 
 }
 
+.modalContent.reading .modalImage{
+
+    height:0;
+
+    opacity:0;
+
+    padding:0;
+
+    transition:.35s;
+
+}
+
+.modalContent.reading .modalBody{
+
+    height:100%;
+
+}
+
+
 .modalImage img {
 
     width: 100%;

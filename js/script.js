@@ -149,6 +149,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+//modal Java script
+
+
+
+const modalBody = document.querySelector(".modalBody");
+
+const modalContent = document.querySelector(".modalContent");
+
 const modal = document.getElementById("productModal");
 
 const modalTitle = document.getElementById("modalTitle");
@@ -200,6 +208,10 @@ function loadProject(index) {
     updateNavigationButtons();
 
 }
+
+
+
+
 
 
 // ---------- Navigation Labels ----------
@@ -279,6 +291,8 @@ document.getElementById("nextProject").addEventListener("click", () => {
     }
 
     loadProject(currentIndex);
+    //reset scroll postion
+    modalBody.scrollTop = 0;
 
 });
 
@@ -296,6 +310,8 @@ document.getElementById("prevProject").addEventListener("click", () => {
     }
 
     loadProject(currentIndex);
+    //reset scroll postion
+    modalBody.scrollTop = 0;
 
 });
 
@@ -325,6 +341,23 @@ document.addEventListener("keydown", (e) => {
     }
 
 });
+
+modalBody.addEventListener("scroll", () => {
+
+    if(modalBody.scrollTop > 20){
+
+        modalContent.classList.add("reading");
+
+    }else{
+
+        modalContent.classList.remove("reading");
+
+    }
+
+});
+
+
+
 
 
 
