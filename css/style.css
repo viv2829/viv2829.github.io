@@ -174,7 +174,7 @@ header {
     font-weight: 500;
     font-size: 14px;
     line-height: 160%;
-    
+
     color: var(--dark);
 }
 
@@ -184,7 +184,7 @@ header {
     font-weight: 500;
     font-size: 12px;
     line-height: 160%;
-    
+
     color: var(--grey);
 }
 
@@ -214,7 +214,7 @@ header {
     font-weight: 400;
     font-size: 16px;
     line-height: 180%;
-    
+
     color: var(--grey);
 }
 
@@ -293,13 +293,36 @@ header {
 
 /* ----------------------------------  Layouting */
 
+.profileContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+    align-items: center;
+}
 
-.caseStudyBrief{
-    display:flex;
+.profile {
+    display: flex;
+    flex-direction: row;
+    height: 24px;
+    width: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--stroke);
+}
+
+.profile img {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.caseStudyBrief {
+    display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
-    padding: 2em ;
+    padding: 2em;
     gap: 1em;
     background-color: var(--bg2);
     border-radius: 20px;
@@ -315,7 +338,7 @@ header {
     justify-content: center;
     width: 100%;
     height: stretch;
-    
+
     padding: 1em;
     border-radius: 20px;
     overflow: hidden;
@@ -325,7 +348,7 @@ header {
 }
 
 .containerCaseStudy img {
-    display:flex;
+    display: flex;
     width: 100%;
     height: 100%;
     max-height: 50vh;
@@ -352,7 +375,7 @@ header {
     transform: scale(1.5);
 }
 
-.caseStudyImage{
+.caseStudyImage {
     height: auto !important;
 
 }
@@ -502,7 +525,7 @@ header {
     width: 100%;
     max-width: 30em;
     border-radius: 999px;
-    border:1px solid var(--stroke);
+    border: 1px solid var(--stroke);
 
 
 
@@ -603,7 +626,7 @@ section {
 
 
 
-.productsSection{
+.productsSection {
     display: flex;
     flex-direction: column;
     gap: 2em;
@@ -612,34 +635,34 @@ section {
     border-radius: 20px;
     border: 1px solid var(--stroke);
     width: stretch;
-    overflow:hidden;
+    overflow: hidden;
 }
 
 
-.marquee{
+.marquee {
 
-    width:100%;
-    
-}
-
-.marqueeTrack{
-
-    display:flex;
-    gap:24px;
-    width:max-content;
-
-    animation:scrollLeft 65s linear infinite;
-    
+    width: 100%;
 
 }
 
-.marquee:hover .marqueeTrack{
+.marqueeTrack {
 
-    animation-play-state:paused;
+    display: flex;
+    gap: 24px;
+    width: max-content;
+
+    animation: scrollLeft 65s linear infinite;
+
 
 }
 
-.productCard{
+.marquee:hover .marqueeTrack {
+
+    animation-play-state: paused;
+
+}
+
+.productCard {
     display: flex;
     flex-direction: column !important;
     justify-content: flex-start !important;
@@ -649,24 +672,24 @@ section {
     border-radius: 24px !important;
     box-shadow: rgba(50, 64, 85, 0.16) 0px 1px 12px 0px !important;
     width: auto !important;
-    height: auto !important;  
-    transition:.35s !important;  
-    
-    
+    height: auto !important;
+    transition: .35s !important;
+
+
 }
 
-.productCard:hover{
+.productCard:hover {
 
-    
+
 
     box-shadow:
-    0 9px 30px rgba(0,0,0,.17) !important;
+        0 9px 30px rgba(0, 0, 0, .17) !important;
 
-    
+
 
 }
 
-.productCard img{
+.productCard img {
     display: flex;
     width: auto;
     height: 40vh;
@@ -678,17 +701,17 @@ section {
 }
 
 
-@keyframes scrollLeft{
+@keyframes scrollLeft {
 
-    from{
+    from {
 
-        transform:translateX(0);
+        transform: translateX(0);
 
     }
 
-    to{
+    to {
 
-        transform:translateX(-50%);
+        transform: translateX(-50%);
 
     }
 
@@ -717,10 +740,12 @@ section {
     height: 100%;
     max-height: 50vh;
     padding: 1em;
-    
+
     border-radius: 16px;
     overflow: hidden;
     max-width: stretch;
+    background-color: var(--bg2);
+    border: 1px solid var(--stroke);
 
 }
 
@@ -1340,10 +1365,10 @@ section {
     flex-direction: column;
     justify-content: center;
     gap: 2em;
-    
+
 }
 
-.showreel{
+.showreel {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1362,13 +1387,13 @@ section {
 /* ----------------------------------  buttons */
 
 .textButton {
-    
+
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     padding: 0.5em 1em;
-    
+
     border-radius: 12px;
     color: var(--extraDark);
     transition: background-color 0.3s ease;
@@ -1393,6 +1418,7 @@ section {
     padding: 0.5em 1em;
     border-radius: 12px;
     background-color: var(--primary);
+    border: 1px solid #ffffff40;
     color: var(--white);
     width: fit-content;
     transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -1541,8 +1567,8 @@ section {
 .overview {
     display: flex;
     flex-direction: row;
-    gap: 3em;
-    width: stretch;
+    gap: 2em;
+    width: 100%;
     justify-content: space-between;
 
 }
@@ -1836,6 +1862,15 @@ section {
 
 }
 
+.accordion {
+    
+    width: 100%;
+    /* border: 1px solid var(--stroke); */
+    border-radius: 18px;
+    overflow: hidden;
+    height: fit-content;
+}
+
 
 
 
@@ -1847,13 +1882,13 @@ section {
 @media (max-width: 968px) {
 
 
-    .textContent{
+    .textContent {
         align-items: center;
     }
 
 
-    .caseStudyBrief{
-        width: stretch;
+    .caseStudyBrief {
+        width: stretch !important;
         padding: 2em 1em;
     }
 
@@ -1907,7 +1942,7 @@ section {
     }
 
     .overviewHeading {
-        padding: 1em;
+        padding: 0em;
     }
 
 
@@ -1964,11 +1999,16 @@ section {
 
     .overview {
         flex-direction: column;
+        gap: 2em;
     }
 
 
     .accordion {
         order: 2;
+        width: 100%;
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        overflow: hidden;
     }
 
 
@@ -2052,24 +2092,24 @@ section {
 
     }
 
-    .aboutMe{
+    .aboutMe {
         flex-direction: column;
         gap: 2em;
         margin-bottom: 24px;
     }
 
-    .moreInfo{
+    .moreInfo {
         padding: 2em 2em;
 
     }
 
-    .topicsContainer{
+    .topicsContainer {
         flex-direction: column;
         gap: 1.5em;
     }
 
-    .projectsIntro{
-        
+    .projectsIntro {
+
         width: stretch;
     }
 
