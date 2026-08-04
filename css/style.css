@@ -627,7 +627,7 @@ section {
 
 
 .productsSection {
-    display: block;
+    display: flex;
     flex-direction: column;
     gap: 2em;
     padding: 2em 0em;
