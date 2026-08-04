@@ -598,7 +598,7 @@ section {
     padding: 6em 2em;
 
     max-width: 1368px;
-    width: stretch;
+    width: 100%;
     margin: 0 auto;
 
 }
