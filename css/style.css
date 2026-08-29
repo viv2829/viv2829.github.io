@@ -2424,6 +2424,10 @@ section {
 /* ----------------------------------  media queries */
 @media (max-width: 968px) {
 
+    input {
+        width: 225px;
+    }
+
     .colorControl{
         flex-wrap: wrap;
         
