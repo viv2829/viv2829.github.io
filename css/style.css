@@ -45,6 +45,148 @@
             var(--primaryCard) 100%);
 }
 
+
+#playground.PLColor {
+
+    --PLprimaryCard: #fff;
+    --PLprimaryColor: #E05B3B;
+    --PLsecondaryColor: #0075FF;
+    --PLbackground: #F1EFE9;
+    --PLsecondaryBackground: #F8F8F8;
+    --PLborder: #C3C9CC;
+    --PLdarkest: #212126;
+    --PLdark: #343536;
+    --PLdetails: #4C525B;
+
+}
+
+
+#playground.fontSizeXS {
+
+    --primaryHeading: 16px;
+    --secondaryHeading: 14px;
+    --header: 12px;
+    --detail: 10px;
+    --snippet: 8px;
+
+}
+
+#playground.fontSizeS {
+
+    --primaryHeading: 18px;
+    --secondaryHeading: 16px;
+    --header: 14px;
+    --detail: 12px;
+    --snippet: 10px;
+
+}
+
+#playground.fontSizeM {
+
+    --primaryHeading: 24px;
+    --secondaryHeading: 18px;
+    --header: 16px;
+    --detail: 14px;
+    --snippet: 12px;
+
+}
+
+#playground.fontSizeL {
+
+    --primaryHeading: 26px;
+    --secondaryHeading: 20px;
+    --header: 18px;
+    --detail: 16px;
+    --snippet: 14px;
+
+}
+
+#playground.fontSizeXL {
+
+    --primaryHeading: 28px;
+    --secondaryHeading: 22px;
+    --header: 20px;
+    --detail: 18px;
+    --snippet: 16px;
+
+}
+
+
+
+
+#playground.PLSmoothnessXS {
+    --radiusMainCard: 4px;
+    --radiusSecondaryCard: 3px;
+    --radiusButtons: 2px;
+    --radiusStatus: 4px;
+}
+
+#playground.PLSmoothnessS {
+    --radiusMainCard: 8px;
+    --radiusSecondaryCard: 6px;
+    --radiusButtons: 4px;
+    --radiusStatus: 8px;
+}
+
+#playground.PLSmoothnessM {
+    --radiusMainCard: 12px;
+    --radiusSecondaryCard: 8px;
+    --radiusButtons: 8px;
+    --radiusStatus: 12px;
+}
+
+#playground.PLSmoothnessL {
+    --radiusMainCard: 16px;
+    --radiusSecondaryCard: 12px;
+    --radiusButtons: 12px;
+    --radiusStatus: 16px;
+}
+
+#playground.PLSmoothnessXL {
+    --radiusMainCard: 24px;
+    --radiusSecondaryCard: 16px;
+    --radiusButtons: 16px;
+    --radiusStatus: 16px;
+}
+
+
+
+#playground.PLDensityXS {
+    --padding: 8px;
+    --Hgap: 8px;
+    --Vgap: 6px;
+    --paddingV: 3px
+}
+
+#playground.PLDensityS {
+    --padding: 12px;
+    --Hgap: 12px;
+    --Vgap: 8px;
+    --paddingV: 4px;
+}
+
+#playground.PLDensityM {
+    --padding: 16px;
+    --Hgap: 16px;
+    --Vgap: 12px;
+    --paddingV: 4px;
+}
+
+#playground.PLDensityL {
+    --padding: 24px;
+    --Hgap: 24px;
+    --Vgap: 16px;
+    --paddingV: 5px;
+}
+
+#playground.PLDensityXL {
+    --padding: 32px;
+    --Hgap: 32px;
+    --Vgap: 24px;
+    --paddingV: 6px;
+
+}
+
 /* Initial State */
 
 .reveal {
@@ -173,7 +315,7 @@ header {
     font-weight: 600;
     font-size: 14px;
     line-height: 160%;
-    
+
     margin-block-start: 0em;
     margin-block-end: 0em;
 
@@ -197,6 +339,18 @@ header {
     line-height: 160%;
 
     color: var(--grey);
+}
+
+
+.label {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 160%;
+    color: var(--grey);
+    text-wrap: nowrap;
+
 }
 
 .primaryHeading {
@@ -224,10 +378,13 @@ header {
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 180%;
+    line-height: 160%;
 
     color: var(--grey);
 }
+
+
+
 
 .primaryText {
     color: var(--primary);
@@ -303,6 +460,360 @@ header {
 /* ---------------------------------- */
 
 /* ----------------------------------  Layouting */
+
+.banner {
+    width: 100%;
+}
+
+.bannerContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4em;
+}
+
+input[type="color" i] {
+    block-size: 2em;
+    inline-size: 2em;
+    padding: 0;
+    border: 1px solid var(--stroke);
+    background-color: var(--bg2);
+    border-radius: 50%;
+    overflow: hidden;
+
+}
+
+input[type="color" i]::-webkit-color-swatch-wrapper {
+    padding: 2px;
+}
+
+input[type="color" i]::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+input {
+    height: 2em;
+    padding: 0em 0.75em;
+    border: 1px solid var(--stroke);
+    border-radius: 0.5em;
+    color: var(--grey);
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 180%;
+}
+
+
+
+
+.colorPickerWrapper {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 0.5em;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.editor {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 1em;
+    background-color: var(--primarycard);
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    width: 100%;
+
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.smoothnessControls {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.fontSizeControls {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.layoutControls {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.slide {
+
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    justify-content: center;
+}
+
+.impactCards {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5em;
+    justify-content: center;
+
+}
+
+.impactCard {
+    width: 100%;
+    gap: 0.5em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    background-color: var(--primarycard);
+    border: 1px solid var(--stroke);
+    padding: 1em;
+    border-radius: 12px;
+}
+
+/* ----------------------------------  playground */
+
+.playground {
+    display: flex;
+    flex-direction: row;
+    gap: 2em;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-bottom: 4em;
+    width: 100%;
+}
+
+.preview {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--PLbackground);
+    border: 1px solid var(--PLborder);
+    padding: var(--padding);
+    border-radius: var(--radiusMainCard);
+    gap: 1em;
+
+}
+
+.previewCard {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--PLprimaryCard);
+    border: 1px solid var(--PLborder);
+    border-radius: var(--radiusMainCard);
+    gap: var(--Vgap);
+}
+
+.PLtitleContainer {
+    display: flex;
+    flex-direction: row;
+    padding-left: var(--padding);
+    padding-right: var(--padding);
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: var(--paddingV);
+    padding-bottom: var(--paddingV);
+    border-bottom: 1px solid var(--PLborder);
+}
+
+.PLtitle {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-size: var(--primaryHeading);
+    line-height: 160%;
+    letter-spacing: -0.02em;
+    color: var(--PLdarkest);
+}
+
+.PLcontent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--Vgap);
+    padding-left: var(--padding);
+    padding-right: var(--padding);
+
+}
+
+.PLhighlightCard {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--PLsecondaryBackground);
+    padding: var(--padding);
+    gap: var(--Vgap);
+    border-radius: var(--radiusSecondaryCard);
+    border: 1px solid var(--PLborder);
+}
+
+.PLstatus {
+    display: flex;
+    width: fit-content;
+    padding-left: var(--padding);
+    padding-right: var(--padding);
+    padding-top: var(--paddingV);
+    padding-bottom: var(--paddingV);
+    border-radius: var(--radiusStatus);
+}
+
+.PLclearCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--Vgap);
+    padding: var(--padding);
+    border: 1px solid var(--PLborder);
+    border-radius: var(--radiusSecondaryCard);
+}
+
+.entry {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--Vgap);
+    border-bottom: 1px solid var(--PLborder);
+}
+
+.PLfooter {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding-bottom: var(--Vgap);
+    gap: var(--Hgap);
+}
+
+.PLbutton {
+    display: flex;
+    padding-left: var(--padding);
+    padding-right: var(--padding);
+    padding-top: var(--paddingV);
+    padding-bottom: var(--paddingV);
+    border-radius: var(--radiusButtons);
+    background-color: var(--PLsecondaryColor);
+    color: white;
+}
+
+.PLextraButton {
+    display: flex;
+    padding-left: var(--padding);
+    padding-right: var(--padding);
+    padding-top: var(--paddingV);
+    padding-bottom: var(--paddingV);
+    border-radius: var(--radiusButtons);
+    background-color: var(--PLsecondaryBackground);
+    color: var(--PLdetails);
+    border: 1px solid var(--PLborder);
+}
+
+
+.PLprimaryHeading {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-size: var(--primaryHeading);
+    line-height: 160%;
+    letter-spacing: -0.02em;
+}
+
+.PLsecondaryHeading {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: var(--secondaryHeading);
+    line-height: 160%;
+    letter-spacing: -0.02em;
+}
+
+.PLsnippet {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--snippet);
+    line-height: 160%;
+    letter-spacing: -0.02em;
+}
+
+.PLdetails {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--detail);
+    line-height: 160%;
+    letter-spacing: -0.02em;
+}
+
+.PLbuttonText {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-size: var(--detail);
+    line-height: 160%;
+    letter-spacing: -0.02em;
+}
+
+
+/* ----------------------------------  playground */
+
+
+
+
+
+
+
+.controlHeader {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+    align-items: center;
+}
+
+.colorControls {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 0.5em;
+    width: 100%;
+}
+
+.colorControl {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    gap: 0.5em;
+    width: 100%;
+}
+
+.note {
+
+    display: flex;
+    flex-direction: row;
+    padding: 0.5em 1em 0.5em 1em;
+    border-left: 3px solid var(--white);
+}
 
 .profileContainer {
     display: flex;
@@ -1618,9 +2129,9 @@ section {
 
 }
 
-.pictureGallery img{
+.pictureGallery img {
     border: 1px solid var(--stroke);
-    
+
 }
 
 .workArtwork {
@@ -1913,6 +2424,19 @@ section {
 /* ----------------------------------  media queries */
 @media (max-width: 968px) {
 
+    .impactCards {
+        display: flex;
+        flex-direction: row;
+        gap: 1.5em;
+        justify-content: center;
+        flex-wrap: wrap;
+
+    }
+
+    .playground {
+        flex-direction: column;
+    }
+
 
     .primaryHeading {
         font-size: 28px;
@@ -2171,7 +2695,7 @@ section {
 
     }
 
-    .topics{
+    .topics {
         padding: 1em;
     }
 

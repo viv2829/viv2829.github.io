@@ -344,12 +344,12 @@ document.addEventListener("keydown", (e) => {
 
 modalBody.addEventListener("scroll", () => {
 
-    if(modalBody.scrollTop >20){
+    if (modalBody.scrollTop > 20) {
 
         modalContent.classList.add("reading");
-        
 
-    }else{
+
+    } else {
 
         modalContent.classList.remove("reading");
 
@@ -387,16 +387,16 @@ menu.addEventListener("click", () => {
 
 const images = document.querySelectorAll(".modalImage, .container, .containerCaseStudy ");
 
-images.forEach(card=>{
+images.forEach(card => {
 
-    card.addEventListener("mousemove",(e)=>{
+    card.addEventListener("mousemove", (e) => {
 
         const img = card.querySelector("img, svg");
 
         const rect = card.getBoundingClientRect();
 
-        const x = ((e.clientX-rect.left)/rect.width)*100;
-        const y = ((e.clientY-rect.top)/rect.height)*100;
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
 
         img.style.transformOrigin = `${x}% ${y}%`;
 
@@ -440,5 +440,648 @@ document.querySelectorAll(".containerCaseStudy").forEach(card => {
     const color = colors[Math.floor(Math.random() * colors.length)];
 
     card.style.backgroundColor = color;
+
+});
+
+
+//playground
+//fontsizeselector
+
+
+const playground = document.getElementById("playground");
+
+const fontSizeClasses = [
+    "fontSizeXS",
+    "fontSizeS",
+    "fontSizeM",
+    "fontSizeL",
+    "fontSizeXL"
+];
+
+const fontSizeSlider = document.getElementById("fontSizeSlider");
+
+fontSizeSlider.addEventListener("input", () => {
+
+    // Remove previous font-size class
+    playground.classList.remove(
+        "fontSizeXS",
+        "fontSizeS",
+        "fontSizeM",
+        "fontSizeL",
+        "fontSizeXL"
+    );
+
+    // Add selected class
+    playground.classList.add(
+        fontSizeClasses[fontSizeSlider.value]
+    );
+
+});
+
+//smoothness
+
+const smoothnessClasses = [
+    "PLSmoothnessXS",
+    "PLSmoothnessS",
+    "PLSmoothnessM",
+    "PLSmoothnessL",
+    "PLSmoothnessXL"
+];
+
+const smoothnessSlider =
+    document.getElementById("smoothnessSlider");
+
+smoothnessSlider.addEventListener("input", () => {
+
+    playground.classList.remove(
+        "PLSmoothnessXS",
+        "PLSmoothnessS",
+        "PLSmoothnessM",
+        "PLSmoothnessL",
+        "PLSmoothnessXL"
+    );
+
+    playground.classList.add(
+        smoothnessClasses[smoothnessSlider.value]
+    );
+
+});
+
+
+//density
+
+const densityClasses = [
+    "PLDensityXS",
+    "PLDensityS",
+    "PLDensityM",
+    "PLDensityL",
+    "PLDensityXL"
+];
+
+const densitySlider =
+    document.getElementById("densitySlider");
+
+densitySlider.addEventListener("input", () => {
+
+    playground.classList.remove(
+        "PLDensityXS",
+        "PLDensityS",
+        "PLDensityM",
+        "PLDensityL",
+        "PLDensityXL"
+    );
+
+    playground.classList.add(
+        densityClasses[densitySlider.value]
+    );
+
+});
+
+
+//colors
+
+
+
+
+const colorControls = [
+    "PLprimaryColor",
+    "PLsecondaryColor",
+    "PLbackground",
+    "PLsecondaryBackground",
+    "PLprimaryCard",
+    "PLborder",
+    "PLdarkest",
+    "PLdark",
+    "PLdetails"
+];
+
+colorControls.forEach((colorName) => {
+
+    const picker = document.getElementById(`${colorName}Picker`);
+    const input = document.getElementById(colorName);
+
+    if (!picker || !input) return;
+
+
+    // -------------------------
+    // Color picker → HEX input
+    // -------------------------
+
+    picker.addEventListener("input", () => {
+
+        const color = picker.value.toUpperCase();
+
+        input.value = color;
+
+        playground.style.setProperty(
+            `--${colorName}`,
+            color
+        );
+    });
+
+
+    // -------------------------
+    // HEX input → Color picker
+    // -------------------------
+
+    input.addEventListener("input", () => {
+
+        let value = input.value.trim();
+
+        // Add # automatically
+        if (!value.startsWith("#")) {
+            value = "#" + value;
+        }
+
+        // Only update when valid 6-digit HEX
+        if (/^#[0-9A-Fa-f]{6}$/.test(value)) {
+
+            value = value.toUpperCase();
+
+            picker.value = value;
+            input.value = value;
+
+            playground.style.setProperty(
+                `--${colorName}`,
+                value
+            );
+        }
+    });
+
+});
+
+
+//export design.md
+
+
+
+const exportButton = document.getElementById("exportDesign");
+
+
+
+// =====================================================
+// DESIGN SYSTEM CONFIGURATION
+// =====================================================
+
+const designSystem = {
+
+    colors: {
+        "--PLprimaryColor": {
+            name: "Primary Color",
+            usage: "Primary actions, important interactions and visual emphasis."
+        },
+
+        "--PLsecondaryColor": {
+            name: "Secondary Color",
+            usage: "Secondary actions, accents and supporting emphasis."
+        },
+
+        "--PLbackground": {
+            name: "Background",
+            usage: "Main application and page background."
+        },
+
+        "--PLsecondaryBackground": {
+            name: "Secondary Background",
+            usage: "Secondary surfaces, controls and supporting areas."
+        },
+
+        "--PLprimaryCard": {
+            name: "Primary Card",
+            usage: "Primary card and elevated surface background."
+        },
+
+        "--PLborder": {
+            name: "Border",
+            usage: "Borders, dividers and component boundaries."
+        },
+
+        "--PLdarkest": {
+            name: "Headings",
+            usage: "Primary headings and high-emphasis text."
+        },
+
+        "--PLdark": {
+            name: "Subheadings",
+            usage: "Secondary headings and medium-emphasis text."
+        },
+
+        "--PLdetails": {
+            name: "Body & Captions",
+            usage: "Body copy, descriptions, metadata and captions."
+        }
+    },
+
+
+    typography: {
+        "--primaryHeading": "Primary Heading",
+        "--secondaryHeading": "Secondary Heading",
+        "--header": "Header",
+        "--detail": "Detail",
+        "--snippet": "Snippet"
+    },
+
+
+    smoothness: {
+        "--radiusMainCard": "Main Card",
+        "--radiusSecondaryCard": "Secondary Card",
+        "--radiusButtons": "Buttons",
+        "--radiusStatus": "Status"
+    },
+
+
+    density: {
+        "--padding": "Padding",
+        "--Hgap": "Horizontal Gap",
+        "--Vgap": "Vertical Gap"
+    }
+
+};
+
+
+// =====================================================
+// GET CSS VARIABLE
+// =====================================================
+
+function getToken(variable) {
+
+    return getComputedStyle(playground)
+        .getPropertyValue(variable)
+        .trim();
+
+}
+
+
+// =====================================================
+// GET ACTIVE PLAYGROUND PRESET
+// =====================================================
+
+function getActiveClass(prefix) {
+
+    const classes = [...playground.classList];
+
+    return classes.find(className =>
+        className.startsWith(prefix)
+    ) || "Custom";
+
+}
+
+
+// =====================================================
+// EXPORT
+// =====================================================
+
+exportButton.addEventListener("click", () => {
+
+    // ---------------------------------------------
+    // Current presets
+    // ---------------------------------------------
+
+    const colorTheme =
+        getActiveClass("PLColor");
+
+    const typographyScale =
+        getActiveClass("fontSize");
+
+    const smoothnessScale =
+        getActiveClass("PLSmoothness");
+
+    const densityScale =
+        getActiveClass("PLDensity");
+
+
+    // ---------------------------------------------
+    // COLORS
+    // ---------------------------------------------
+
+    let colorsMarkdown = "";
+
+    Object.entries(designSystem.colors).forEach(
+        ([variable, data]) => {
+
+            const value = getToken(variable);
+
+            colorsMarkdown +=
+                `| ${data.name} | \`${value}\` | ${data.usage} |
+`;
+        }
+    );
+
+
+    // ---------------------------------------------
+    // TYPOGRAPHY
+    // ---------------------------------------------
+
+    let typographyMarkdown = "";
+
+    Object.entries(designSystem.typography).forEach(
+        ([variable, name]) => {
+
+            const value = getToken(variable);
+
+            typographyMarkdown +=
+                `| ${name} | \`${value}\` |
+`;
+        }
+    );
+
+
+    // ---------------------------------------------
+    // SMOOTHNESS
+    // ---------------------------------------------
+
+    let smoothnessMarkdown = "";
+
+    Object.entries(designSystem.smoothness).forEach(
+        ([variable, name]) => {
+
+            const value = getToken(variable);
+
+            smoothnessMarkdown +=
+                `| ${name} | \`${value}\` |
+`;
+        }
+    );
+
+
+    // ---------------------------------------------
+    // DENSITY
+    // ---------------------------------------------
+
+    let densityMarkdown = "";
+
+    Object.entries(designSystem.density).forEach(
+        ([variable, name]) => {
+
+            const value = getToken(variable);
+
+            densityMarkdown +=
+                `| ${name} | \`${value}\` |
+`;
+        }
+    );
+
+
+    // ---------------------------------------------
+    // CSS VARIABLES
+    // ---------------------------------------------
+
+    const allTokens = [
+        ...Object.keys(designSystem.colors),
+        ...Object.keys(designSystem.typography),
+        ...Object.keys(designSystem.smoothness),
+        ...Object.keys(designSystem.density)
+    ];
+
+    let cssVariables = "";
+
+    allTokens.forEach(variable => {
+
+        cssVariables +=
+            `    ${variable}: ${getToken(variable)};
+`;
+
+    });
+
+
+    // ---------------------------------------------
+    // MARKDOWN
+    // ---------------------------------------------
+
+    const markdown =
+        `# Design System
+
+> Generated from the Design System Playground.
+
+---
+
+# Overview
+
+This document defines the visual language and design tokens
+for the interface.
+
+The system is built around semantic colors, scalable typography,
+consistent spacing, configurable component smoothness and
+controlled layout density.
+
+---
+
+# Design Principles
+
+- Use semantic design tokens instead of raw values.
+- Maintain a clear visual hierarchy.
+- Keep spacing consistent across components.
+- Use color intentionally to communicate hierarchy and actions.
+- Maintain consistent component geometry.
+- Prefer reusable tokens over one-off values.
+
+---
+
+# Current Configuration
+
+| Setting | Value |
+|---|---|
+| Color Theme | ${colorTheme} |
+| Typography Scale | ${typographyScale} |
+| Smoothness | ${smoothnessScale} |
+| Density | ${densityScale} |
+
+---
+
+# Colors
+
+| Token | Value | Usage |
+|---|---|---|
+${colorsMarkdown}
+
+### Color Usage
+
+Use semantic color tokens instead of hard-coded color values.
+
+Primary actions should use the primary color.
+
+Secondary interactions and supporting emphasis should use
+the secondary color.
+
+Text colors should follow the established hierarchy between
+headings, subheadings and body content.
+
+---
+
+# Typography
+
+| Token | Size |
+|---|---:|
+${typographyMarkdown}
+
+### Typography Guidelines
+
+Use the defined typography tokens rather than introducing
+arbitrary font sizes.
+
+Maintain hierarchy through the established scale.
+
+---
+
+# Smoothness
+
+| Token | Radius |
+|---|---:|
+${smoothnessMarkdown}
+
+### Smoothness Guidelines
+
+Use the radius tokens consistently across components.
+
+Cards should use the appropriate card radius.
+
+Buttons and interactive controls should use the button radius.
+
+Status indicators should use the status radius.
+
+---
+
+# Density
+
+| Token | Value |
+|---|---:|
+${densityMarkdown}
+
+### Density Guidelines
+
+Use the density tokens for component padding and layout gaps.
+
+Avoid arbitrary spacing values unless a component requires
+a deliberate exception.
+
+---
+
+# Component Guidelines
+
+## Cards
+
+Cards should use:
+
+- Background: \`--PLprimaryCard\`
+- Border: \`--PLborder\`
+- Border radius: \`--radiusMainCard\`
+- Padding: \`--padding\`
+
+## Buttons
+
+Primary buttons should use:
+
+- Background: \`--PLprimaryColor\`
+- Border radius: \`--radiusButtons\`
+- Padding: \`--padding\`
+
+Secondary buttons should use:
+
+- Background: \`--PLsecondaryBackground\`
+- Border: \`--PLborder\`
+- Border radius: \`--radiusButtons\`
+
+## Typography
+
+Headings should use:
+
+- \`--primaryHeading\`
+- \`--secondaryHeading\`
+
+Supporting text should use:
+
+- \`--detail\`
+- \`--snippet\`
+
+---
+
+# CSS Variables
+
+The following variables represent the current configuration
+of the design system.
+
+\`\`\`css
+:root {
+
+${cssVariables}
+}
+\`\`\`
+
+---
+
+# Implementation
+
+Reference the semantic variables directly in components.
+
+Example:
+
+\`\`\`css
+.card {
+
+    background: var(--PLprimaryCard);
+
+    border: 1px solid var(--PLborder);
+
+    border-radius: var(--radiusMainCard);
+
+    padding: var(--padding);
+
+}
+
+.button {
+
+    background: var(--PLprimaryColor);
+
+    border-radius: var(--radiusButtons);
+
+    padding: var(--padding);
+
+}
+\`\`\`
+
+Avoid replacing these variables with hard-coded values.
+
+---
+
+# Token Philosophy
+
+The design system separates visual decisions from
+component implementation.
+
+Components should consume semantic tokens rather than
+owning independent visual values.
+
+This allows the visual language to be changed globally
+without modifying individual components.
+
+---
+
+*Generated automatically by Design System Playground.*
+`;
+
+
+    // =================================================
+    // DOWNLOAD FILE
+    // =================================================
+
+    const blob = new Blob(
+        [markdown],
+        { type: "text/markdown;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "design.md";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
 
 });
